@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { Bell, PanelLeft, Search } from 'lucide-react';
+import { Bell, PanelLeft } from 'lucide-react';
 import type { Role as UserRole } from '@felege-yordanos/db/schema';
 import { useLocale, useT } from '@/lib/i18n/client';
 import { breadcrumbForPath } from '@/lib/nav';
@@ -9,6 +9,7 @@ import { LangToggle } from '@/components/lang-toggle';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { UserMenu } from '@/components/user-menu';
 import { useSidebar } from './sidebar/sidebar-provider';
+import { GlobalSearch } from './global-search';
 
 interface TopBarProps {
   displayName: string;
@@ -72,19 +73,7 @@ export function TopBar({ displayName, email, role }: TopBarProps) {
 
       <div className="flex-1" />
 
-      {/* Search: placeholder until global search ships */}
-      <div
-        aria-hidden
-        className="hidden w-[280px] items-center gap-2 rounded-[10px] border border-parchment-edge bg-parchment px-2.5 py-[7px] shadow-[inset_0_1px_2px_rgba(10,60,54,0.04)] dark:bg-parchment-deep lg:flex"
-      >
-        <Search className="h-[13px] w-[13px] text-ink-faint" />
-        <span className="flex-1 truncate text-xs text-ink-faint">
-          {t('Search songs, members, events…')}
-        </span>
-        <kbd className="rounded-[5px] border border-parchment-edge px-[5px] py-px font-mono text-[9.5px] text-ink-faint">
-          ⌘K
-        </kbd>
-      </div>
+      <GlobalSearch />
 
       <LangToggle />
       <ThemeToggle />
